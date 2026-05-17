@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoja Interactiva - Lorenzo Horizonte</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding: 15px;
+      background: #f9fafc;
+      border-radius: 8px;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      background: #3498db;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .score {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .feedback {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📚 Hoja Interactiva - Lorenzo Horizonte</h1>
+  <p><strong>Nombre del estudiante:</strong></p>
+  <input type="text" id="studentName" placeholder="Escribe tu nombre aquí">
+
+  <h2>Comprensión lectora</h2>
+
+  <div class="question">
+    <p>1. ¿Cómo se llama el personaje principal?</p>
+    <label><input type="radio" name="q1" value="0"> Mateo</label>
+    <label><input type="radio" name="q1" value="1"> Lorenzo</label>
+    <label><input type="radio" name="q1" value="0"> Martín</label>
+  </div>
+
+  <div class="question">
+    <p>2. ¿Qué representa el horizonte en la historia?</p>
+    <label><input type="radio" name="q2" value="0"> Un castillo</label>
+    <label><input type="radio" name="q2" value="1"> Los sueños y posibilidades</label>
+    <label><input type="radio" name="q2" value="0"> Una tormenta</label>
+  </div>
+
+  <div class="question">
+    <p>3. ¿Qué emoción aparece con más frecuencia en Lorenzo?</p>
+    <label><input type="radio" name="q3" value="1"> Esperanza</label>
+    <label><input type="radio" name="q3" value="0"> Enojo</label>
+    <label><input type="radio" name="q3" value="0"> Indiferencia</label>
+  </div>
+
+  <div class="question">
+    <p>4. Completa la frase:</p>
+    <p><em>“La imaginación nos ayuda a...”</em></p>
+    <textarea id="openQuestion" rows="4" placeholder="Escribe tu respuesta aquí..."></textarea>
+  </div>
+
+  <div class="question">
+    <p>5. Relaciona Matemáticas con la lectura:</p>
+    <p>Si Lorenzo sintió alegría 8 veces y tristeza 3 veces, ¿cuántas emociones registró en total?</p>
+    <label><input type="radio" name="q5" value="0"> 9</label>
+    <label><input type="radio" name="q5" value="1"> 11</label>
+    <label><input type="radio" name="q5" value="0"> 13</label>
+  </div>
+
+  <div class="question">
+    <p>6. ¿Qué relación tenía Lorenzo con las matemáticas?</p>
+    <label><input type="radio" name="q6" value="0"> Le parecían aburridas.</label>
+    <label><input type="radio" name="q6" value="1"> Las utilizaba para comprender el mundo.</label>
+    <label><input type="radio" name="q6" value="0"> No sabía resolver problemas.</label>
+  </div>
+
+  <div class="question">
+    <p>7. ¿Qué sentimiento experimentaba Lorenzo con frecuencia?</p>
+    <label><input type="radio" name="q7" value="0"> Alegría constante</label>
+    <label><input type="radio" name="q7" value="0"> Tristeza</label>
+    <label><input type="radio" name="q7" value="1"> Curiosidad</label>
+  </div>
+
+  <div class="question">
+    <p>8. Relaciona cada elemento con Lorenzo:</p>
+    <p><strong>Música y emociones</strong></p>
+    <label><input type="radio" name="q8" value="1"> Inspiraban su imaginación</label>
+    <label><input type="radio" name="q8" value="0"> No le interesaban</label>
+
+    <p><strong>Operaciones matemáticas</strong></p>
+    <label><input type="radio" name="q9" value="1"> Le ayudaban a comprender el mundo</label>
+    <label><input type="radio" name="q9" value="0"> Le causaban miedo</label>
+
+    <p><strong>Deportes extremos</strong></p>
+    <label><input type="radio" name="q10" value="1"> No eran parte principal de sus intereses</label>
+    <label><input type="radio" name="q10" value="0"> Eran su actividad favorita</label>
+  </div>
+
+  <button onclick="evaluateQuiz()">Enviar respuestas</button>
+
+  <div class="result" id="resultBox">
+    <p class="score" id="scoreText"></p>
+    <p class="feedback" id="feedbackText"></p>
+  </div>
+</div>
+
+<script>
+function evaluateQuiz() {
+  let score = 0;
+
+  const questions = ['q1', 'q2', 'q3', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
+
+  questions.forEach(q => {
+    const answer = document.querySelector(`input[name="${q}"]:checked`);
+    if(answer) {
+      score += parseInt(answer.value);
+    }
+  });
+
+  const total = questions.length;
+  const percentage = Math.round((score / total) * 100);
+
+  let feedback = '';
+
+  if (percentage >= 90) {
+    feedback = '🌟 ¡Excelente trabajo! Comprendiste muy bien la lectura.';
+  } else if (percentage >= 70) {
+    feedback = '👏 ¡Muy bien! Sigue leyendo y analizando detalles.';
+  } else if (percentage >= 50) {
+    feedback = '🙂 Buen intento. Puedes mejorar revisando nuevamente la lectura.';
+  } else {
+    feedback = '📖 Necesitas repasar la lectura y volver a intentarlo.';
+  }
+
+  document.getElementById('resultBox').style.display = 'block';
+  document.getElementById('scoreText').innerText = `Puntaje: ${percentage}%`;
+  document.getElementById('feedbackText').innerText = feedback;
+
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
